@@ -1,0 +1,63 @@
+{
+  "nb_taches": 5,
+  "taches_reussies": 5,
+  "taux_reussite": 1.0,
+  "details": [
+    {
+      "id": "AG01",
+      "outils_attendus": [
+        "chercher_bareme"
+      ],
+      "outils_appeles": [
+        "chercher_bareme"
+      ],
+      "outils_ok": true,
+      "faits_ok": true,
+      "tours": 2
+    },
+    {
+      "id": "AG02",
+      "outils_attendus": [
+        "estimer_cout"
+      ],
+      "outils_appeles": [
+        "estimer_cout"
+      ],
+      "outils_ok": true,
+      "faits_ok": true,
+      "tours": 2
+    },
+    {
+      "id": "AG03",
+      "outils_attendus": [
+        "trouver_garage"
+      ],
+      "outils_appeles": [
+        "trouver_garage"
+      ],
+      "outils_ok": true,
+      "faits_ok": true,
+      "tours": 2
+    },
+    {
+      "id": "AG04",
+      "outils_attendus": [],
+      "outils_appeles": [],
+      "outils_ok": true,
+      "faits_ok": true,
+      "tours": 1
+    },
+    {
+      "id": "AG05",
+      "outils_attendus": [
+        "trouver_garage"
+      ],
+      "outils_appeles": [
+        "trouver_garage"
+      ],
+      "outils_ok": true,
+      "faits_ok": true,
+      "tours": 2
+    }
+  ]
+}

@@ -70,6 +70,10 @@ def _detecter_ville(q: str) -> str | None:
     for ville in ("nabeul", "tunis", "sousse", "sfax", "bizerte"):
         if re.search(rf"\b{ville}\b", q):
             return ville.capitalize()
+    # Extrait aussi toute autre ville mentionnée après 'à' / 'dans' (ex. Kairouan)
+    m = re.search(r"\b(?:a|dans|sur)\s+([a-z]{3,})\b", q)
+    if m and m.group(1) not in {"tunisie", "proximite", "proche"}:
+        return m.group(1).capitalize()
     return None
 
 

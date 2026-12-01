@@ -3,6 +3,7 @@
 from datetime import datetime, timezone
 from pathlib import Path
 import time
+from typing import Annotated
 import uuid
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -104,9 +105,9 @@ def health():
 
 
 @app.post("/constat", response_model=ConstatResponse)
-async def creer_constat(
-    images: list[UploadFile] | None = File(default=None),
-    image: UploadFile | None = File(default=None),
+def creer_constat(
+    images: Annotated[list[UploadFile] | None, File()] = None,
+    image: Annotated[UploadFile | None, File()] = None,
 ):
     """
     Analyse une ou plusieurs photos de véhicule et renvoie un constat structuré.
@@ -130,7 +131,7 @@ async def creer_constat(
     # 1. Validation binaire réelle (413 / 415) AVANT tout appel au modèle
     contenus_valides: list[tuple[str, bytes, str]] = []
     for fichier in fichiers:
-        contenu = await fichier.read()
+        contenu = fichier.file.read()
         mime_type = valider_image_binaire(contenu, TAILLE_MAX_IMAGE_OCTETS)
         contenus_valides.append((fichier.filename or "photo.jpg", contenu, mime_type))
 

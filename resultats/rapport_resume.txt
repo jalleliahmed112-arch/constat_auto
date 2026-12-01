@@ -1,0 +1,25 @@
+=== MESURES CONSTAT AUTO (mode=simule, n=28) ===
+Consigne B (retenue) -> exactitude_gravite=1.000 | exactitude_type_degat=1.000 | taux_bons_refus=1.000 | taux_revue_humaine=0.250
+Consigne A (courte)  -> exactitude_gravite=0.773 | exactitude_type_degat=0.773 | taux_bons_refus=0.833 | taux_revue_humaine=0.214
+
+=== TABLEAU DES SEUILS (0.5 / 0.6 / 0.7 / 0.8) ===
+seuil | nb_erreurs | nb_revues | taux_revue
+0.5   | 7          | 0         | 0.000
+0.6   | 2          | 5         | 0.179
+0.7   | 0          | 7         | 0.250
+0.8   | 1          | 8         | 0.286
+
+=== COMPARAISON A UNE VARIABLE (Consigne A -> Consigne B) ===
+conserves=22, corriges=6, casses=0, deux_faux=0, ecart_net=6 exemple(s)
+IDs corrigés : ['EX07', 'EX11', 'EX13', 'EX17', 'EX21', 'EX24'] | IDs cassés : []
+
+=== BONUS RAG (10 questions) ===
+Recall@1=0.800 | Recall@3=0.900 | Recall@5=0.900 | MRR=0.850
+
+=== BONUS AGENT (5 tâches) ===
+Tâches réussies : 5/5 (1.000)
+
+=== BONUS LATENCE (20 appels POST /constat) ===
+min=0.01 ms | mediane=0.01 ms | max=0.05 ms
+
+Diagnostic des échecs : 6 ligne(s) écrite(s) dans resultats/echecs.csv

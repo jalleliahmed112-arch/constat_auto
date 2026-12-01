@@ -1,0 +1,19 @@
+{
+  "variable_testee": "Consigne A (courte) vs Consigne B (avec grille de gravite)",
+  "nb_exemples": 28,
+  "conserves": 22,
+  "corriges": 6,
+  "casses": 0,
+  "deux_faux": 0,
+  "ecart_net_exemples": 6,
+  "ids_corriges": [
+    "EX07",
+    "EX11",
+    "EX13",
+    "EX17",
+    "EX21",
+    "EX24"
+  ],
+  "ids_casses": [],
+  "ids_deux_faux": []
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "QR01",
+    "question": "Quel est le coût indicatif pour une rayure superficielle sur le pare-chocs ?",
+    "sources_attendues": [
+      "docs/bareme_reparation.md"
+    ],
+    "mots_cles_titre": [
+      "pare-chocs"
+    ]
+  },
+  {
+    "id": "QR02",
+    "question": "Combien coûte le remplacement d'un pare-brise fissuré ou brisé ?",
+    "sources_attendues": [
+      "docs/bareme_reparation.md"
+    ],
+    "mots_cles_titre": [
+      "pare-brise"
+    ]
+  },
+  {
+    "id": "QR03",
+    "question": "Quel est le tarif moyen pour réparer une bosse nette sur une portière ?",
+    "sources_attendues": [
+      "docs/bareme_reparation.md"
+    ],
+    "mots_cles_titre": [
+      "portiere"
+    ]
+  },
+  {
+    "id": "QR04",
+    "question": "Qu'est-ce qui définit une gravité grave dans la grille objective ?",
+    "sources_attendues": [
+      "docs/grille_gravite.md"
+    ],
+    "mots_cles_titre": [
+      "grave"
+    ]
+  },
+  {
+    "id": "QR05",
+    "question": "Comment la gravité est-elle calculée dans le code Python ?",
+    "sources_attendues": [
+      "docs/grille_gravite.md"
+    ],
+    "mots_cles_titre": [
+      "calcul",
+      "gravite"
+    ]
+  },
+  {
+    "id": "QR06",
+    "question": "À partir de quel montant en TND un dossier passe-t-il en EXPERT_HUMAIN ?",
+    "sources_attendues": [
+      "docs/regles_constat.md"
+    ],
+    "mots_cles_titre": [
+      "expert_humain"
+    ]
+  },
+  {
+    "id": "QR07",
+    "question": "Quand la décision REVUE_HUMAINE est-elle déclenchée ?",
+    "sources_attendues": [
+      "docs/regles_constat.md"
+    ],
+    "mots_cles_titre": [
+      "revue_humaine"
+    ]
+  },
+  {
+    "id": "QR08",
+    "question": "Quels formats d'image et quelle taille maximale sont acceptés par l'API ?",
+    "sources_attendues": [
+      "docs/regles_constat.md"
+    ],
+    "mots_cles_titre": [
+      "validation",
+      "image"
+    ]
+  },
+  {
+    "id": "QR09",
+    "question": "Quels garages partenaires sont disponibles à Nabeul ?",
+    "sources_attendues": [
+      "docs/garages_partenaires.md"
+    ],
+    "mots_cles_titre": [
+      "nabeul"
+    ]
+  },
+  {
+    "id": "QR10",
+    "question": "Y a-t-il un garage partenaire à Sousse pour du débosselage ?",
+    "sources_attendues": [
+      "docs/garages_partenaires.md"
+    ],
+    "mots_cles_titre": [
+      "sousse"
+    ]
+  }
+]

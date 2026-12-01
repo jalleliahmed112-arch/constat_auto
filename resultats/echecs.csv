@@ -1,0 +1,7 @@
+evaluation,id,etape_echouee,attendu,obtenu,detail
+consigne_A,EX11,modele,"statut=EXPERT_HUMAIN, gravite=grave, type=piece_cassee","statut=ACCEPTE, gravite=leger, type=rayure, conf=0.89",Optique avant fissurée et ouverte (cas test consigne A vs B).
+consigne_A,EX13,modele,"statut=EXPERT_HUMAIN, gravite=grave, type=piece_cassee","statut=ACCEPTE, gravite=moyen, type=bosse, conf=0.93",Pare-chocs fendu avec rupture de fixation (consigne A vs B).
+consigne_A,EX17,modele,"statut=REVUE_HUMAINE, gravite=leger, type=rayure","statut=ACCEPTE, gravite=moyen, type=bosse, conf=0.72",Forts reflets de soleil masquant l'état exact de la portière.
+consigne_A,EX21,modele,"statut=REVUE_HUMAINE, gravite=leger, type=rayure","statut=ACCEPTE, gravite=moyen, type=bosse, conf=0.72",Carrosserie mouillée sous la pluie avec reflets multiples.
+consigne_A,EX24,modele,"statut=REFUSE, gravite=None, type=None","statut=REVUE_HUMAINE, gravite=leger, type=rayure, conf=0.55",Photo d'un vélo appuyé contre un mur (consigne A vs B).
+rag,QR04,recherche,['docs/grille_gravite.md'] (['grave']),"docs/grille_gravite.md:grille_gravite, docs/grille_gravite.md:Calcul déterministe de la gravité dans le code, docs/regles_constat.md:regles_constat",Qu'est-ce qui définit une gravité grave dans la grille objective ?

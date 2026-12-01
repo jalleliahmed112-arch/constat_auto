@@ -1,0 +1,51 @@
+[
+  {
+    "id": "AG01",
+    "question": "Quel est le barème pour une rayure sur le pare_chocs ?",
+    "outils_attendus": [
+      "chercher_bareme"
+    ],
+    "faits_attendus": [
+      "180"
+    ]
+  },
+  {
+    "id": "AG02",
+    "question": "Estime le coût d'une réparation sur la portiere avec une gravité grave.",
+    "outils_attendus": [
+      "estimer_cout"
+    ],
+    "faits_attendus": [
+      "1450",
+      "EXPERT_HUMAIN"
+    ]
+  },
+  {
+    "id": "AG03",
+    "question": "Trouve-moi un garage partenaire à Nabeul.",
+    "outils_attendus": [
+      "trouver_garage"
+    ],
+    "faits_attendus": [
+      "Nabeul"
+    ]
+  },
+  {
+    "id": "AG04",
+    "question": "Quel temps fait-il demain à Tunis ?",
+    "outils_attendus": [],
+    "faits_attendus": [
+      "constat"
+    ]
+  },
+  {
+    "id": "AG05",
+    "question": "Trouve un garage partenaire à Kairouan.",
+    "outils_attendus": [
+      "trouver_garage"
+    ],
+    "faits_attendus": [
+      "Aucun"
+    ]
+  }
+]

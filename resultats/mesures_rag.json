@@ -1,0 +1,259 @@
+{
+  "nb_questions": 10,
+  "recall_at_1": 0.8,
+  "recall_at_3": 0.9,
+  "recall_at_5": 0.9,
+  "mrr": 0.85,
+  "details": [
+    {
+      "id": "QR01",
+      "question": "Quel est le coût indicatif pour une rayure superficielle sur le pare-chocs ?",
+      "rang_trouve": 1,
+      "top3": [
+        {
+          "id": "P02",
+          "source": "docs/bareme_reparation.md",
+          "titre": "Barème pare-chocs (pare_chocs)",
+          "score": 0.3281
+        },
+        {
+          "id": "P16",
+          "source": "docs/grille_gravite.md",
+          "titre": "Niveau léger (leger)",
+          "score": 0.2274
+        },
+        {
+          "id": "P05",
+          "source": "docs/bareme_reparation.md",
+          "titre": "Barème aile (aile)",
+          "score": 0.2107
+        }
+      ]
+    },
+    {
+      "id": "QR02",
+      "question": "Combien coûte le remplacement d'un pare-brise fissuré ou brisé ?",
+      "rang_trouve": 1,
+      "top3": [
+        {
+          "id": "P06",
+          "source": "docs/bareme_reparation.md",
+          "titre": "Barème pare-brise et vitrage (pare_brise)",
+          "score": 0.4852
+        },
+        {
+          "id": "P01",
+          "source": "docs/bareme_reparation.md",
+          "titre": "bareme_reparation",
+          "score": 0.2129
+        },
+        {
+          "id": "P07",
+          "source": "docs/bareme_reparation.md",
+          "titre": "Barème phare et optique (phare)",
+          "score": 0.2102
+        }
+      ]
+    },
+    {
+      "id": "QR03",
+      "question": "Quel est le tarif moyen pour réparer une bosse nette sur une portière ?",
+      "rang_trouve": 2,
+      "top3": [
+        {
+          "id": "P17",
+          "source": "docs/grille_gravite.md",
+          "titre": "Niveau moyen (moyen)",
+          "score": 0.322
+        },
+        {
+          "id": "P03",
+          "source": "docs/bareme_reparation.md",
+          "titre": "Barème portière (portiere)",
+          "score": 0.2891
+        },
+        {
+          "id": "P05",
+          "source": "docs/bareme_reparation.md",
+          "titre": "Barème aile (aile)",
+          "score": 0.18
+        }
+      ]
+    },
+    {
+      "id": "QR04",
+      "question": "Qu'est-ce qui définit une gravité grave dans la grille objective ?",
+      "rang_trouve": null,
+      "top3": [
+        {
+          "id": "P15",
+          "source": "docs/grille_gravite.md",
+          "titre": "grille_gravite",
+          "score": 0.2274
+        },
+        {
+          "id": "P19",
+          "source": "docs/grille_gravite.md",
+          "titre": "Calcul déterministe de la gravité dans le code",
+          "score": 0.222
+        },
+        {
+          "id": "P20",
+          "source": "docs/regles_constat.md",
+          "titre": "regles_constat",
+          "score": 0.1989
+        }
+      ]
+    },
+    {
+      "id": "QR05",
+      "question": "Comment la gravité est-elle calculée dans le code Python ?",
+      "rang_trouve": 1,
+      "top3": [
+        {
+          "id": "P15",
+          "source": "docs/grille_gravite.md",
+          "titre": "grille_gravite",
+          "score": 0.3205
+        },
+        {
+          "id": "P19",
+          "source": "docs/grille_gravite.md",
+          "titre": "Calcul déterministe de la gravité dans le code",
+          "score": 0.316
+        },
+        {
+          "id": "P22",
+          "source": "docs/regles_constat.md",
+          "titre": "Décision EXPERT_HUMAIN (expertise obligatoire)",
+          "score": 0.1891
+        }
+      ]
+    },
+    {
+      "id": "QR06",
+      "question": "À partir de quel montant en TND un dossier passe-t-il en EXPERT_HUMAIN ?",
+      "rang_trouve": 1,
+      "top3": [
+        {
+          "id": "P22",
+          "source": "docs/regles_constat.md",
+          "titre": "Décision EXPERT_HUMAIN (expertise obligatoire)",
+          "score": 0.272
+        },
+        {
+          "id": "P17",
+          "source": "docs/grille_gravite.md",
+          "titre": "Niveau moyen (moyen)",
+          "score": 0.2495
+        },
+        {
+          "id": "P18",
+          "source": "docs/grille_gravite.md",
+          "titre": "Niveau grave (grave)",
+          "score": 0.2255
+        }
+      ]
+    },
+    {
+      "id": "QR07",
+      "question": "Quand la décision REVUE_HUMAINE est-elle déclenchée ?",
+      "rang_trouve": 1,
+      "top3": [
+        {
+          "id": "P23",
+          "source": "docs/regles_constat.md",
+          "titre": "Décision REVUE_HUMAINE (doute du modèle)",
+          "score": 0.4476
+        },
+        {
+          "id": "P18",
+          "source": "docs/grille_gravite.md",
+          "titre": "Niveau grave (grave)",
+          "score": 0.2437
+        },
+        {
+          "id": "P22",
+          "source": "docs/regles_constat.md",
+          "titre": "Décision EXPERT_HUMAIN (expertise obligatoire)",
+          "score": 0.2032
+        }
+      ]
+    },
+    {
+      "id": "QR08",
+      "question": "Quels formats d'image et quelle taille maximale sont acceptés par l'API ?",
+      "rang_trouve": 1,
+      "top3": [
+        {
+          "id": "P25",
+          "source": "docs/regles_constat.md",
+          "titre": "Validation technique des fichiers image",
+          "score": 0.3165
+        },
+        {
+          "id": "P21",
+          "source": "docs/regles_constat.md",
+          "titre": "Décision ACCEPTE (dossier simple)",
+          "score": 0.1775
+        },
+        {
+          "id": "P16",
+          "source": "docs/grille_gravite.md",
+          "titre": "Niveau léger (leger)",
+          "score": 0.1163
+        }
+      ]
+    },
+    {
+      "id": "QR09",
+      "question": "Quels garages partenaires sont disponibles à Nabeul ?",
+      "rang_trouve": 1,
+      "top3": [
+        {
+          "id": "P10",
+          "source": "docs/garages_partenaires.md",
+          "titre": "Garages à Nabeul",
+          "score": 0.3721
+        },
+        {
+          "id": "P09",
+          "source": "docs/garages_partenaires.md",
+          "titre": "garages_partenaires",
+          "score": 0.2557
+        },
+        {
+          "id": "P13",
+          "source": "docs/garages_partenaires.md",
+          "titre": "Garages à Sfax",
+          "score": 0.1524
+        }
+      ]
+    },
+    {
+      "id": "QR10",
+      "question": "Y a-t-il un garage partenaire à Sousse pour du débosselage ?",
+      "rang_trouve": 1,
+      "top3": [
+        {
+          "id": "P12",
+          "source": "docs/garages_partenaires.md",
+          "titre": "Garages à Sousse",
+          "score": 0.4411
+        },
+        {
+          "id": "P09",
+          "source": "docs/garages_partenaires.md",
+          "titre": "garages_partenaires",
+          "score": 0.3095
+        },
+        {
+          "id": "P02",
+          "source": "docs/bareme_reparation.md",
+          "titre": "Barème pare-chocs (pare_chocs)",
+          "score": 0.1554
+        }
+      ]
+    }
+  ]
+}

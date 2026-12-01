@@ -150,9 +150,19 @@ class MockVisionProvider:
     ) -> PredictionModele:
         """Produit une prédiction déterministe selon le nom indicatif ou le hash des octets."""
         nom = (nom_fichier or "").lower()
+        est_consigne_courte = consigne == CONSIGNE_VISION_A
 
         # Cas hors voiture (REFUSE)
         if any(mot in nom for mot in ("hors_sujet", "chat", "velo", "paysage", "document", "non_voiture")):
+            # Avec la consigne A courte, une photo de vélo ou jouet peut parfois être mal interprétée
+            if est_consigne_courte and "velo" in nom:
+                return PredictionModele(
+                    est_voiture=True,
+                    degats=[DegatDetecte(zone="autre", type_degat="rayure", description="Objet métallique détecté.")],
+                    cout_estime=160.0,
+                    confiance=0.55,
+                    resume_modele="Confusion vélo/véhicule sous consigne courte.",
+                )
             return PredictionModele(
                 est_voiture=False,
                 raison_refus="Image hors périmètre : aucun véhicule détecté sur la photo.",
@@ -164,17 +174,21 @@ class MockVisionProvider:
 
         # Cas ambigus / difficiles -> faible confiance (REVUE_HUMAINE)
         if any(mot in nom for mot in ("flou", "reflet", "sale", "sombre", "ambigu", "faible", "minime")):
+            confiance = 0.72 if (est_consigne_courte and "reflet" in nom) else (
+                0.64 if ("sale" in nom or "minime" in nom) else 0.52
+            )
+            type_d = "bosse" if (est_consigne_courte and "reflet" in nom) else "rayure"
             return PredictionModele(
                 est_voiture=True,
                 degats=[
                     DegatDetecte(
                         zone="portiere",
-                        type_degat="rayure",
+                        type_degat=type_d,  # type: ignore[arg-type]
                         description="Trace incertaine gênée par la qualité de la prise de vue.",
                     )
                 ],
                 cout_estime=220.0,
-                confiance=0.52,
+                confiance=confiance,
                 resume_modele="Dégât peu lisible (flou, reflet ou salissure).",
             )
 
@@ -194,15 +208,16 @@ class MockVisionProvider:
                 resume_modele="Pare-brise brisé nécessitant remplacement.",
             )
 
-        # Cas grave : phare brisé
+        # Cas grave : phare brisé (sous consigne A, parfois confondu avec rayure optique)
         if "phare" in nom:
+            type_d = "rayure" if (est_consigne_courte and "optique" in nom) else "piece_cassee"
             return PredictionModele(
                 est_voiture=True,
                 degats=[
                     DegatDetecte(
                         zone="phare",
-                        type_degat="piece_cassee",
-                        description="Optique avant brisée.",
+                        type_degat=type_d,  # type: ignore[arg-type]
+                        description="Optique avant touchée.",
                     )
                 ],
                 cout_estime=850.0,
@@ -212,16 +227,17 @@ class MockVisionProvider:
 
         # Cas grave : pièce cassée ou coût > 1000 TND
         if any(mot in nom for mot in ("grave", "cassee", "casse", "arrache", "chassis")):
+            type_d = "bosse" if (est_consigne_courte and "fissure" in nom) else "piece_cassee"
             return PredictionModele(
                 est_voiture=True,
                 degats=[
                     DegatDetecte(
                         zone="pare_chocs",
-                        type_degat="piece_cassee",
+                        type_degat=type_d,  # type: ignore[arg-type]
                         description="Pare-chocs fissuré et partiellement arraché.",
                     )
                 ],
-                cout_estime=1250.0,
+                cout_estime=1250.0 if type_d == "piece_cassee" else 750.0,
                 confiance=0.93,
                 resume_modele="Rupture de pièce avec coût élevé.",
             )
@@ -250,12 +266,14 @@ class MockVisionProvider:
         # Cas moyen standard (ACCEPTE)
         if any(mot in nom for mot in ("bosse", "moyen", "portiere", "capot", "aile")):
             zone = "portiere" if "portiere" in nom else ("capot" if "capot" in nom else ("aile" if "aile" in nom else "pare_chocs"))
+            # Exemple où la consigne B peut sur-réagir légèrement sur un mot-clé 'profonde'
+            type_d = "rayure" if (est_consigne_courte and "legere_bosse" in nom) else "bosse"
             return PredictionModele(
                 est_voiture=True,
                 degats=[
                     DegatDetecte(
                         zone=zone,  # type: ignore[arg-type]
-                        type_degat="bosse",
+                        type_degat=type_d,  # type: ignore[arg-type]
                         description=f"Enfoncement net de la tôle sur {zone}.",
                     )
                 ],
@@ -266,6 +284,7 @@ class MockVisionProvider:
 
         # Cas léger explicite
         if any(mot in nom for mot in ("rayure", "leger", "pare_chocs")):
+            conf = 0.76 if "limite" in nom else 0.92
             return PredictionModele(
                 est_voiture=True,
                 degats=[
@@ -276,7 +295,7 @@ class MockVisionProvider:
                     )
                 ],
                 cout_estime=180.0,
-                confiance=0.92,
+                confiance=conf,
                 resume_modele="Rayure légère sur pare-chocs.",
             )
 

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constat Auto — Aide au constat de dégâts</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Constat Auto</h1>
+        <p class="subtitle">Aide au constat de dégâts automobiles — L3 DSI ISET Nabeul</p>
+      </div>
+      <div id="mode-badge" class="mode-badge">Mode : chargement...</div>
+    </div>
+  </header>
+
+  <div class="disclaimer">
+    <div class="container">
+      <strong>Avertissement :</strong> Cet outil fournit uniquement une <strong>aide au constat</strong>
+      et ne constitue jamais une décision d'assurance. Les barèmes et garages sont des exemples fictifs.
+    </div>
+  </div>
+
+  <nav class="tabs container" aria-label="Navigation principale">
+    <button class="tab active" data-tab="constat">1. Constat (Photos)</button>
+    <button class="tab" data-tab="assistant">2. Assistant (Agent &amp; RAG)</button>
+    <button class="tab" data-tab="historique">3. Historique</button>
+  </nav>
+
+  <main class="container">
+    <!-- PAGE 1 : CONSTAT -->
+    <section id="panel-constat" class="panel active">
+      <div class="card">
+        <h2>Analyser des photos de dégâts</h2>
+        <p class="hint">
+          Envoyez une ou plusieurs photos JPEG/PNG (max 5 Mo par image). Le serveur valide les octets réels,
+          interroge le modèle de vision, puis applique les règles métier déterministes.
+        </p>
+
+        <form id="form-constat">
+          <label class="upload-box" for="input-images">
+            <span class="upload-title">Cliquez pour choisir une ou plusieurs photos (JPEG / PNG)</span>
+            <span id="file-names" class="upload-sub">Aucun fichier sélectionné</span>
+            <input id="input-images" type="file" name="images" accept="image/jpeg,image/png" multiple required />
+          </label>
+
+          <div id="previews" class="previews"></div>
+
+          <button type="submit" id="btn-analyser" class="btn-primary">Lancer l'aide au constat</button>
+        </form>
+      </div>
+
+      <div id="constat-erreur" class="alert alert-error hidden"></div>
+
+      <div id="constat-resultat" class="card hidden">
+        <div class="result-header">
+          <div>
+            <span class="meta-label">Dossier :</span>
+            <strong id="res-id"></strong>
+          </div>
+          <span id="res-statut" class="badge"></span>
+        </div>
+
+        <p id="res-raison" class="raison-box"></p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span class="kpi-label">Gravité calculée (règle métier)</span>
+            <strong id="res-gravite">—</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Coût estimé indicatif</span>
+            <strong id="res-cout">—</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Confiance du modèle</span>
+            <strong id="res-confiance">—</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Fournisseur / Latence</span>
+            <strong id="res-meta">—</strong>
+          </div>
+        </div>
+
+        <h3>Dégâts détectés</h3>
+        <ul id="res-degats" class="degats-list"></ul>
+      </div>
+    </section>
+
+    <!-- PAGE 2 : ASSISTANT -->
+    <section id="panel-assistant" class="panel">
+      <div class="card">
+        <h2>Assistant Constat (Agent outillé + RAG)</h2>
+        <p class="hint">
+          Posez une question sur le barème de réparation, le calcul du coût selon la gravité,
+          les règles de décision ou les garages partenaires.
+        </p>
+
+        <div class="exemples-rapides">
+          <button type="button" class="chip" data-q="Quel est le barème pour une rayure sur le pare-chocs ?">Barème pare-chocs rayure</button>
+          <button type="button" class="chip" data-q="Estime le coût pour une portiere avec gravité grave">Coût portière grave</button>
+          <button type="button" class="chip" data-q="Trouve-moi un garage partenaire à Nabeul">Garage à Nabeul</button>
+          <button type="button" class="chip" data-q="Quand un dossier passe-t-il en EXPERT_HUMAIN ?">Règle EXPERT_HUMAIN</button>
+        </div>
+
+        <form id="form-assistant" class="assistant-form">
+          <textarea
+            id="input-question"
+            rows="3"
+            placeholder="Ex. Combien coûte une bosse sur le capot ? Ou : Trouve un garage à Tunis..."
+            required
+          ></textarea>
+          <button type="submit" id="btn-assistant" class="btn-primary">Interroger l'assistant</button>
+        </form>
+      </div>
+
+      <div id="assistant-erreur" class="alert alert-error hidden"></div>
+
+      <div id="assistant-resultat" class="card hidden">
+        <div class="result-header">
+          <h3>Réponse de l'assistant</h3>
+          <span id="agent-meta" class="meta-pill"></span>
+        </div>
+        <div id="agent-reponse" class="agent-reponse"></div>
+
+        <div class="agent-details">
+          <div>
+            <h4>Outils appelés par l'agent</h4>
+            <ul id="agent-outils" class="outils-list"></ul>
+          </div>
+          <div>
+            <h4>Sources citées (RAG / Outils)</h4>
+            <ul id="agent-sources" class="sources-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 : HISTORIQUE -->
+    <section id="panel-historique" class="panel">
+      <div class="card">
+        <div class="result-header">
+          <h2>Historique des constats</h2>
+          <button type="button" id="btn-refresh-historique" class="btn-secondary">Actualiser</button>
+        </div>
+        <p class="hint">Les constats enregistrés dans <code>data/historique.json</code> apparaissent ci-dessous.</p>
+
+        <div id="historique-vide" class="hint hidden">Aucun constat enregistré pour le moment.</div>
+        <div class="table-wrap">
+          <table id="table-historique" class="hidden">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Date (UTC)</th>
+                <th>Statut</th>
+                <th>Gravité</th>
+                <th>Coût (TND)</th>
+                <th>Confiance</th>
+                <th>Mode / Latence</th>
+              </tr>
+            </thead>
+            <tbody id="historique-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
